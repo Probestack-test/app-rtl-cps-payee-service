@@ -1,18 +1,25 @@
 openapi: 3.0.3
 info:
-  description: "Starting point for every new banking service. Each service made from\
-    \ it can tell what it is, who owns it and which version is running."
+  contact:
+    name: Digital Banking
+  description: Keeps the payees of a customer and checks that the account name matches
+    before the first payment.
   title: Payee Service
   version: 1.0.0
 servers:
-- url: /payee-service/v1
+- description: Base path of the service.
+  url: /payee-service/v1
+security:
+- oauth2: []
 tags:
 - description: What this service is and who owns it.
   name: Service
+- description: "Save, find and check payees."
+  name: Payees
 paths:
   /service-info:
     get:
-      description: "Returns the name, the owner and the running version of this service."
+      description: "Tells the name, the owner and the version of this service."
       operationId: getServiceInfo
       responses:
         "200":
@@ -24,25 +31,183 @@ paths:
                 version: 1.0.0
               schema:
                 $ref: "#/components/schemas/ServiceInfo"
-          description: The service information.
+          description: Service information.
         "401":
           content:
             application/json:
+              example:
+                code: UNAUTHORIZED
+                message: Please sign in.
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
-          description: The caller is not signed in.
-        "500":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorResponse"
-          description: Something went wrong inside the service.
+          description: Sign-in is missing or not valid.
       summary: Get service information
       tags:
       - Service
       x-accepts: application/json
       x-tags:
       - tag: Service
+  /payees:
+    get:
+      description: "Lists the saved payees, newest first."
+      operationId: listPayees
+      parameters:
+      - description: "Page number, starting at 0."
+        example: 0
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          default: 0
+          minimum: 0
+          type: integer
+        style: form
+      - description: How many payees on one page.
+        example: 20
+        explode: true
+        in: query
+        name: size
+        required: false
+        schema:
+          default: 20
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+              - payeeId: PYE-20417
+                name: Asha Verma
+                accountNumber: "004512887731"
+                bankCode: HDFC0001234
+                status: VERIFIED
+              schema:
+                items:
+                  $ref: "#/components/schemas/Payee"
+                type: array
+          description: The saved payees.
+        "401":
+          content:
+            application/json:
+              example:
+                code: UNAUTHORIZED
+                message: Please sign in.
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Sign-in is missing or not valid.
+      summary: List payees
+      tags:
+      - Payees
+      x-accepts: application/json
+      x-tags:
+      - tag: Payees
+    post:
+      description: Saves a new payee. It can be paid after the account name was checked.
+      operationId: createPayee
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Asha Verma
+              accountNumber: "004512887731"
+              bankCode: HDFC0001234
+            schema:
+              $ref: "#/components/schemas/PayeeRequest"
+        description: The payee to save.
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              example:
+                payeeId: PYE-20417
+                name: Asha Verma
+                accountNumber: "004512887731"
+                bankCode: HDFC0001234
+                status: PENDING
+              schema:
+                $ref: "#/components/schemas/Payee"
+          description: The payee was saved.
+        "400":
+          content:
+            application/json:
+              example:
+                code: INVALID_ACCOUNT
+                message: The account number must have 9 to 18 digits.
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: The payee is not valid.
+        "401":
+          content:
+            application/json:
+              example:
+                code: UNAUTHORIZED
+                message: Please sign in.
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Sign-in is missing or not valid.
+      summary: Add a payee
+      tags:
+      - Payees
+      x-content-type: application/json
+      x-accepts: application/json
+      x-tags:
+      - tag: Payees
+  /payees/{payeeId}:
+    get:
+      description: Returns one saved payee.
+      operationId: getPayee
+      parameters:
+      - description: Id of the payee.
+        example: PYE-20417
+        explode: false
+        in: path
+        name: payeeId
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                payeeId: PYE-20417
+                name: Asha Verma
+                accountNumber: "004512887731"
+                bankCode: HDFC0001234
+                status: VERIFIED
+              schema:
+                $ref: "#/components/schemas/Payee"
+          description: The payee.
+        "401":
+          content:
+            application/json:
+              example:
+                code: UNAUTHORIZED
+                message: Please sign in.
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Sign-in is missing or not valid.
+        "404":
+          content:
+            application/json:
+              example:
+                code: PAYEE_NOT_FOUND
+                message: The payee was not found.
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: The payee was not found.
+      summary: Get a payee
+      tags:
+      - Payees
+      x-accepts: application/json
+      x-tags:
+      - tag: Payees
 components:
   schemas:
     ServiceInfo:
@@ -69,6 +234,74 @@ components:
       - owner
       - version
       type: object
+    PayeeRequest:
+      description: The payee to save.
+      example:
+        bankCode: HDFC0001234
+        name: Asha Verma
+        accountNumber: "004512887731"
+      properties:
+        name:
+          description: Name of the account holder.
+          example: Asha Verma
+          maxLength: 80
+          minLength: 2
+          type: string
+        accountNumber:
+          description: Account number.
+          example: "004512887731"
+          pattern: "^[0-9]{9,18}$"
+          type: string
+        bankCode:
+          description: Code of the bank branch.
+          example: HDFC0001234
+          maxLength: 11
+          minLength: 11
+          type: string
+      required:
+      - accountNumber
+      - bankCode
+      - name
+      type: object
+    Payee:
+      description: A saved payee.
+      example:
+        bankCode: HDFC0001234
+        name: Asha Verma
+        payeeId: PYE-20417
+        accountNumber: "004512887731"
+        status: VERIFIED
+      properties:
+        payeeId:
+          description: Id of the payee.
+          example: PYE-20417
+          type: string
+        name:
+          description: Name of the account holder.
+          example: Asha Verma
+          type: string
+        accountNumber:
+          description: Account number.
+          example: "004512887731"
+          type: string
+        bankCode:
+          description: Code of the bank branch.
+          example: HDFC0001234
+          type: string
+        status:
+          description: Tells if the account name was checked.
+          enum:
+          - PENDING
+          - VERIFIED
+          example: VERIFIED
+          type: string
+      required:
+      - accountNumber
+      - bankCode
+      - name
+      - payeeId
+      - status
+      type: object
     ErrorResponse:
       description: Every error looks the same in every service.
       properties:
@@ -84,3 +317,11 @@ components:
       - code
       - message
       type: object
+  securitySchemes:
+    oauth2:
+      description: Sign-in with OAuth 2.0 client credentials.
+      flows:
+        clientCredentials:
+          scopes: {}
+          tokenUrl: /oauth2/token
+      type: oauth2
