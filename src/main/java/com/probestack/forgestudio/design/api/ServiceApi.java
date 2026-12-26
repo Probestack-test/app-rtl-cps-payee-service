@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -23,7 +24,7 @@ import jakarta.validation.constraints.*;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-26T10:48:50.390282079Z[GMT]")@Validated
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-26T11:15:59.144991376Z[GMT]")@Validated
 @Tag(name = "Service", description = "What this service is and who owns it.")
 public interface ServiceApi {
 
@@ -33,27 +34,26 @@ public interface ServiceApi {
 
     /**
      * GET /service-info : Get service information
-     * Returns the name, the owner and the running version of this service.
+     * Tells the name, the owner and the version of this service.
      *
-     * @return The service information. (status code 200)
-     *         or The caller is not signed in. (status code 401)
-     *         or Something went wrong inside the service. (status code 500)
+     * @return Service information. (status code 200)
+     *         or Sign-in is missing or not valid. (status code 401)
      */
     @Operation(
         operationId = "getServiceInfo",
         summary = "Get service information",
-        description = "Returns the name, the owner and the running version of this service.",
+        description = "Tells the name, the owner and the version of this service.",
         tags = { "Service" },
         responses = {
-            @ApiResponse(responseCode = "200", description = "The service information.", content = {
+            @ApiResponse(responseCode = "200", description = "Service information.", content = {
                 @Content(mediaType = "application/json", schema = @Schema(implementation = ServiceInfo.class))
             }),
-            @ApiResponse(responseCode = "401", description = "The caller is not signed in.", content = {
-                @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
-            }),
-            @ApiResponse(responseCode = "500", description = "Something went wrong inside the service.", content = {
+            @ApiResponse(responseCode = "401", description = "Sign-in is missing or not valid.", content = {
                 @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
             })
+        },
+        security = {
+            @SecurityRequirement(name = "oauth2")
         }
     )
     @RequestMapping(

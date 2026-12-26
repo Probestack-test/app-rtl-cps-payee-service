@@ -13,7 +13,7 @@ import jakarta.annotation.Generated;
  * What this service is and who owns it.
  */
 @Schema(name = "ServiceInfo", description = "What this service is and who owns it.")
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-26T10:48:50.390282079Z[GMT]")public class ServiceInfo {
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-26T11:15:59.144991376Z[GMT]")public class ServiceInfo {
 
   private String name;
 
