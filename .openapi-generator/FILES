@@ -4,12 +4,16 @@ pom.xml
 src/main/java/com/probestack/forgestudio/design/OpenApiGeneratorApplication.java
 src/main/java/com/probestack/forgestudio/design/RFC3339DateFormat.java
 src/main/java/com/probestack/forgestudio/design/api/ApiUtil.java
+src/main/java/com/probestack/forgestudio/design/api/PayeesApi.java
+src/main/java/com/probestack/forgestudio/design/api/PayeesApiController.java
 src/main/java/com/probestack/forgestudio/design/api/ServiceApi.java
 src/main/java/com/probestack/forgestudio/design/api/ServiceApiController.java
 src/main/java/com/probestack/forgestudio/design/config/HomeController.java
 src/main/java/com/probestack/forgestudio/design/config/OpenApiDocumentController.java
 src/main/java/com/probestack/forgestudio/design/config/SpringDocConfiguration.java
 src/main/java/com/probestack/forgestudio/design/model/ErrorResponse.java
+src/main/java/com/probestack/forgestudio/design/model/Payee.java
+src/main/java/com/probestack/forgestudio/design/model/PayeeRequest.java
 src/main/java/com/probestack/forgestudio/design/model/ServiceInfo.java
 src/main/resources/application.properties
 src/main/resources/openapi.yaml

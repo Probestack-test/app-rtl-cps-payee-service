@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
 import com.probestack.forgestudio.design.service.ServiceService;
 import com.probestack.forgestudio.design.validation.GeneratedRequestValidator;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-26T10:48:50.390282079Z[GMT]")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2026-12-26T11:15:59.144991376Z[GMT]")
 @Controller
 @RequestMapping("${openapi.payeeService.base-path:/payee-service/v1}")
 public class ServiceApiController implements ServiceApi {

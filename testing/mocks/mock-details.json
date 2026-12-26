@@ -1,0 +1,98 @@
+{
+  "artifactId" : "payee-service",
+  "resourceId" : "6b2f99d310cf894f1273a567",
+  "generatedAt" : "2026-12-26T11:16:04.418065647Z",
+  "mock" : {
+    "id" : "ee6537cf-58e0-4a14-a482-418974fd2b4b",
+    "microserviceId" : null,
+    "specMetadataId" : "6b2f9ae29ba8267e2a928cde",
+    "apiSpecName" : "Payee Service",
+    "name" : "mock-payee-service",
+    "mockServiceName" : "mock-payee-service",
+    "mockServerUrl" : "https://forgesphere.probestack.io/mock-api/v1/api/private-mocks/mock-c5b47dde",
+    "mockUrl" : "mock-c5b47dde",
+    "isPrivate" : true,
+    "delayMs" : 0,
+    "responseLatencyMs" : 0,
+    "requestCount" : 4,
+    "createdAt" : "2026-12-26T11:09:06.393Z",
+    "updatedAt" : "2026-12-26T11:09:52.731Z"
+  },
+  "endpoints" : [ {
+    "id" : "7141e989-7983-4b25-a65e-f9227d3705e3",
+    "isActive" : true,
+    "request" : {
+      "method" : "GET",
+      "path" : "/service-info",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"name\":\"Payee Service\",\"owner\":\"Digital Banking\",\"version\":\"1.0.0\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "af179f06-8f01-4431-9e75-4ea3fa120a70",
+    "isActive" : true,
+    "request" : {
+      "method" : "GET",
+      "path" : "/payees",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "[{\"payeeId\":\"PYE-20417\",\"name\":\"Asha Verma\",\"accountNumber\":\"004512887731\",\"bankCode\":\"HDFC0001234\",\"status\":\"VERIFIED\"}]",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "34e1044e-8ec0-4665-a734-48bccd125e2c",
+    "isActive" : true,
+    "request" : {
+      "method" : "POST",
+      "path" : "/payees",
+      "bodySample" : "{\"name\":\"Asha Verma\",\"accountNumber\":\"004512887731\",\"bankCode\":\"HDFC0001234\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 201,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"payeeId\":\"PYE-20417\",\"name\":\"Asha Verma\",\"accountNumber\":\"004512887731\",\"bankCode\":\"HDFC0001234\",\"status\":\"PENDING\"}",
+      "delayMs" : 0
+    }
+  }, {
+    "id" : "e9d2866a-36a4-415f-83ad-cbc5c5b4f4ea",
+    "isActive" : true,
+    "request" : {
+      "method" : "GET",
+      "path" : "/payees/{payeeId}",
+      "bodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true
+    },
+    "response" : {
+      "status" : 200,
+      "headers" : {
+        "Content-Type" : "application/json"
+      },
+      "body" : "{\"payeeId\":\"PYE-20417\",\"name\":\"Asha Verma\",\"accountNumber\":\"004512887731\",\"bankCode\":\"HDFC0001234\",\"status\":\"VERIFIED\"}",
+      "delayMs" : 0
+    }
+  } ]
+}
