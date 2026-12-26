@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  description: "Starting point for every new banking service. Each service made from\
+    \ it can tell what it is, who owns it and which version is running."
+  title: Payee Service
+  version: 1.0.0
+servers:
+- url: /payee-service/v1
+tags:
+- description: What this service is and who owns it.
+  name: Service
+paths:
+  /service-info:
+    get:
+      description: "Returns the name, the owner and the running version of this service."
+      operationId: getServiceInfo
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                name: Payee Service
+                owner: Digital Banking
+                version: 1.0.0
+              schema:
+                $ref: "#/components/schemas/ServiceInfo"
+          description: The service information.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: The caller is not signed in.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Something went wrong inside the service.
+      summary: Get service information
+      tags:
+      - Service
+      x-accepts: application/json
+      x-tags:
+      - tag: Service
+components:
+  schemas:
+    ServiceInfo:
+      description: What this service is and who owns it.
+      example:
+        owner: Digital Banking
+        name: Payee Service
+        version: 1.0.0
+      properties:
+        name:
+          description: Name of the service.
+          example: Payee Service
+          type: string
+        owner:
+          description: Team that owns the service.
+          example: Digital Banking
+          type: string
+        version:
+          description: Version that is running.
+          example: 1.0.0
+          type: string
+      required:
+      - name
+      - owner
+      - version
+      type: object
+    ErrorResponse:
+      description: Every error looks the same in every service.
+      properties:
+        code:
+          description: Stable error code.
+          example: PAYEE_NOT_FOUND
+          type: string
+        message:
+          description: "What happened, in plain words."
+          example: The payee was not found.
+          type: string
+      required:
+      - code
+      - message
+      type: object
