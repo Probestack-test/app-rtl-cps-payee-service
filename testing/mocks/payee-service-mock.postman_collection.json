@@ -1,0 +1,130 @@
+{
+  "info" : {
+    "name" : "payee-service Mock Test Collection",
+    "description" : "Generated from ForgeSphere mock endpoint definitions.",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable" : [ {
+    "key" : "mockBaseUrl",
+    "value" : "https://forgesphere.probestack.io/mock-api/v1/api/private-mocks/mock-c5b47dde"
+  }, {
+    "key" : "userEmail",
+    "value" : ""
+  }, {
+    "key" : "id",
+    "value" : "sample-id"
+  } ],
+  "item" : [ {
+    "name" : "GET /service-info",
+    "request" : {
+      "method" : "GET",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/service-info"
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"name\":\"Payee Service\",\"owner\":\"Digital Banking\",\"version\":\"1.0.0\"}"
+    } ]
+  }, {
+    "name" : "GET /payees",
+    "request" : {
+      "method" : "GET",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/payees"
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "[{\"payeeId\":\"PYE-20417\",\"name\":\"Asha Verma\",\"accountNumber\":\"004512887731\",\"bankCode\":\"HDFC0001234\",\"status\":\"VERIFIED\"}]"
+    } ]
+  }, {
+    "name" : "POST /payees",
+    "request" : {
+      "method" : "POST",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/payees"
+      },
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{\"name\":\"Asha Verma\",\"accountNumber\":\"004512887731\",\"bankCode\":\"HDFC0001234\"}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 201",
+      "code" : 201,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"payeeId\":\"PYE-20417\",\"name\":\"Asha Verma\",\"accountNumber\":\"004512887731\",\"bankCode\":\"HDFC0001234\",\"status\":\"PENDING\"}"
+    } ]
+  }, {
+    "name" : "GET /payees/{payeeId}",
+    "request" : {
+      "method" : "GET",
+      "header" : [ {
+        "key" : "Accept",
+        "value" : "application/json"
+      }, {
+        "key" : "x-user-email",
+        "value" : "{{userEmail}}"
+      } ],
+      "url" : {
+        "raw" : "{{mockBaseUrl}}/payees/{payeeId}"
+      }
+    },
+    "response" : [ {
+      "name" : "Mock 200",
+      "code" : 200,
+      "status" : "OK",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"payeeId\":\"PYE-20417\",\"name\":\"Asha Verma\",\"accountNumber\":\"004512887731\",\"bankCode\":\"HDFC0001234\",\"status\":\"VERIFIED\"}"
+    } ]
+  } ]
+}
